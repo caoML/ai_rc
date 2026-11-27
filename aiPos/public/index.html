@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 校招岗位雷达：汇总官方岗位，按学历、毕业时间和方向筛选，直接前往官网投递。">
+  <title>AI POS · 你的第一份 AI 工作</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m-1-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6m-5 4a8 8 0 0 0 14 5l3-3m0 6v-6h-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  </svg>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AI POS 首页"><img src="/favicon.svg" width="37" height="37" alt=""><span>AI POS<span class="brand-separator">/</span><span class="brand-cn">校招雷达</span></span></a>
+    <nav class="top-nav" aria-label="主导航">
+      <button class="nav-link active" data-view="jobs">岗位广场</button>
+      <button class="nav-link" data-view="matching">经历匹配</button>
+      <button class="nav-link" data-view="companies">企业目录 <span class="nav-count">30</span></button>
+      <button class="nav-link" data-view="favorites">我的收藏 <span class="nav-count" id="favorite-count">0</span></button>
+    </nav>
+    <button class="button button-outline header-maintenance" id="open-maintenance">数据维护 <span class="small-arrow">↗</span></button>
+  </header>
+  <main class="main-shell">
+    <section id="matching-view" class="matching-workspace" hidden aria-labelledby="matching-heading">
+      <div class="matching-heading"><div><h1 id="matching-heading">把你的经历，连到下一份机会</h1><p>规则判断资格 · 可选模型对照任务与能力</p></div><span class="privacy-badge" id="matching-privacy">本地模式 · 经历不上传</span></div>
+      <div class="matching-layout">
+        <form id="matching-form" class="matching-form">
+          <div class="matching-form-title"><h2>你的经历与目标</h2><button type="button" id="matching-example" class="detail-link">试用虚构示例</button></div>
+          <p class="matching-help">不要填写姓名、电话、身份证等信息。说明实际做过的事，不把愿望当作经历。</p>
+          <label>分析方式<select id="matching-mode"><option value="local">本地规则 · 不上传经历</option><option value="model" disabled>模型辅助 · 检查配置中</option></select></label>
+          <div id="matching-consent-panel" class="matching-consent-panel" hidden><p>发送预览：上方经历文本、学历／年份／实习月数及偏好会发送到本站后端；经历与候选岗位原文会转发至已配置的模型服务。本站不保存经历和结果，模型服务的数据处理遵循其政策。当前是局域网 HTTP，请仅用匿名经历试用。</p><label class="matching-consent"><input id="matching-consent" type="checkbox">我已检查输入并同意本次远程分析</label></div>
+          <label>经历描述<textarea id="matching-experiences" name="experiences" rows="8" minlength="20" maxlength="10000" required placeholder="例如：用 Python 和 SQL 分析用户数据；在课程项目中使用 PyTorch 训练图像分类模型。请区分做过的事与计划学习的内容。"></textarea></label>
+          <div class="matching-fields"><label>当前在读／已获学历<select name="degree"><option value="">暂不填写</option><option>专科</option><option>本科</option><option>硕士</option><option>博士</option></select></label><label>毕业年份<input name="year" type="number" min="2020" max="2040" placeholder="如 2027"></label><label>招聘类型<select name="type"><option value="">校招 + 实习</option><option value="internship">学生实习</option><option value="graduate">应届校招</option></select></label><label>连续实习月数<input name="months" type="number" min="1" max="24" placeholder="可选，如 3"></label><label>偏好方向<select name="category"><option value="">先探索方向</option><option value="research">算法与研究</option><option value="application">AI 应用开发</option><option value="infrastructure">AI 基础设施</option></select></label><label>偏好城市<input name="city" maxlength="50" placeholder="可选，如 北京"></label></div>
+          <fieldset class="matching-skills"><legend>已识别的经历关键词</legend><p id="matching-skills-hint">填写经历后显示，可取消不准确的关键词。</p><div id="matching-skills"></div></fieldset>
+          <div class="matching-form-actions"><button type="button" class="button button-outline" id="matching-clear">清空</button><button type="submit" class="button button-dark" id="matching-submit">生成推荐清单 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <p id="matching-message" role="status" class="matching-help"></p>
+        </form>
+        <div class="matching-results-area"><div class="matching-results-heading"><h2>推荐清单</h2><span id="matching-summary">从真实岗位库中寻找相关机会</span></div><p class="matching-help">当前岗位库主要覆盖 AI 技术方向。本地模式按关键词排序；模型模式对照任务、能力与可迁移经历，仅精排召回候选。分数不是录用概率；专业、到岗安排及其他资格仍需看完整要求。</p><div id="matching-results" aria-live="polite" aria-busy="false"><div class="matching-empty"><span>从经历出发，而不是从岗位名称出发</span><p>填写左侧内容，或试用虚构示例。结果会给出匹配证据、尚未体现的能力与需要确认的条件。</p></div></div></div>
+      </div>
+    </section>
+    <section class="discovery" id="jobs-view">
+      <aside class="filter-panel" aria-label="筛选岗位">
+        <div class="filter-title"><h2>找到适合你的</h2><span class="filter-title-hint">条件实时生效</span></div>
+        <div class="filter-scroll" tabindex="0" role="region" aria-label="筛选条件，可独立滚动">
+        <div class="filter-group"><h3>岗位方向</h3><div id="category-filters" class="category-options"></div></div>
+        <div class="filter-group"><h3>招聘类型</h3><div class="segmented" id="type-filters"><button class="active" data-type="">全部</button><button data-type="graduate">校招</button><button data-type="internship">实习</button></div></div>
+        <div class="filter-group filter-grid">
+          <label>我的学历<select id="degree-filter"><option value="">不限</option><option>专科</option><option>本科</option><option>硕士</option><option>博士</option></select></label>
+          <label>毕业年份<select id="year-filter"><option value="">不限</option></select></label>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" id="unknown-filter" checked><span>包含资格未说明的岗位</span></label>
+        <p class="filter-hint">学历按提取到的最低要求筛选，不代表已通过全部资格条件。</p>
+        <div class="filter-group"><label>工作地点<select id="city-filter"><option value="">所有地点</option></select></label></div>
+        <div class="filter-group"><label>地区<select id="region-filter"><option value="">国内 + 海外</option><option value="china">国内</option><option value="global">海外</option></select></label></div>
+        <div class="filter-group"><label>公司<select id="company-filter"><option value="">全部公司</option></select></label></div>
+        <div class="filter-group"><label>岗位状态<select id="status-filter"><option value="open">官网在列</option><option value="">所有状态</option><option value="unverified">待核实</option><option value="closed">已截止</option></select></label></div>
+        <div class="sidebar-note"><span class="note-cross" aria-hidden="true">＋</span><strong>别被「加分项」劝退</strong><p>最低条件与优先条件并不相同。查看原文，给自己多一个机会。</p></div>
+        </div>
+        <div class="filter-actions"><button class="button button-outline" id="reset-filters">重置</button><button class="button button-dark" id="filter-search">查看结果 <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button></div>
+      </aside>
+      <div class="jobs-main">
+        <div class="section-heading"><h2 id="list-heading">AI 岗位广场 <span id="result-count">—</span></h2><a class="button button-outline export-button" href="/api/export" id="export-jobs"><svg class="icon"><use href="#i-download"/></svg>导出清单</a></div>
+        <div class="jobs-toolbar" aria-label="搜索与公司筛选">
+          <div class="search-row"><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search-input" type="search" placeholder="搜索岗位、企业或技能，比如 Agent" aria-label="搜索岗位、企业或技能"><kbd>/</kbd></label><label class="sort-label"><span class="sr-only">排序方式</span><select id="sort-select"><option value="verified">最近核验</option><option value="new">最新收录</option><option value="deadline">即将截止</option></select></label></div>
+          <div class="company-quick-filter" role="group" aria-labelledby="company-quick-label"><span class="company-filter-label" id="company-quick-label">公司筛选</span><div class="company-filter-options" id="company-quick-options"></div></div>
+        </div>
+        <div class="quick-search"><span>从这里开始</span><button data-query="大模型">大模型</button><button data-query="machine learning">机器学习</button><button data-query="Agent">Agent</button><button data-query="PhD">博士研究</button><span class="results-note" id="results-note">仅展示官方披露薪资。</span></div>
+        <div id="job-list" class="job-list" aria-live="polite" aria-busy="true"><div class="empty-state"><div class="loading-spinner"></div><h3>正在连接你的下一站</h3><p>读取已核验的官方岗位数据…</p></div></div>
+        <nav class="pagination" id="pagination" aria-label="岗位列表分页"></nav>
+      </div>
+    </section>
+    <section id="companies-view" class="companies-section" hidden>
+      <div class="section-heading"><div><div class="section-eyebrow">SOURCE DIRECTORY</div><h2>30 家企业，一个入口</h2><p class="section-description">目录收录 ≠ 已接通 API。每个数据源的状态都在这里。</p></div><button class="button button-dark" id="directory-maintenance">同步与补录 <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div class="directory-toolbar"><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="company-search" placeholder="搜索企业" aria-label="搜索企业"></label><div class="segmented" id="source-filters"><button class="active" data-source="">全部</button><button data-source="api">已接入 API</button><button data-source="manual">待接入 / 人工</button></div></div>
+      <div class="company-grid" id="company-list"></div>
+    </section>
+    <footer class="site-footer"><span class="footer-brand">AI POS <span>·</span> 为你的第一步，少一点信息差。</span><span>信息以企业官网为准 · 不提供付费内推 <button id="footer-guide">使用说明</button></span></footer>
+  </main>
+  <dialog id="detail-dialog" class="detail-dialog"><div id="detail-content"></div></dialog>
+  <dialog id="maintenance-dialog" class="maintenance-dialog">
+    <div class="dialog-header"><div><div class="section-eyebrow">DATA WORKSPACE</div><h2>数据维护</h2></div><button class="icon-button" data-close="maintenance-dialog" aria-label="关闭数据维护"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="maintenance-intro">仅维护者可写入。默认只在本机运行，密钥显示在服务启动终端；无需注册账号。</div>
+    <label class="token-field">维护密钥 <input type="password" id="admin-token" autocomplete="off" placeholder="填写启动终端显示的 ADMIN_TOKEN"></label>
+    <div class="maintenance-tabs"><button class="active" data-panel="sync-panel">同步数据</button><button data-panel="manual-panel">补录岗位</button><button data-panel="bulk-panel">批量导入</button></div>
+    <section id="sync-panel" class="maintenance-panel">
+      <div class="source-overview" aria-label="数据概况"><div><strong id="metric-jobs">—</strong><span>官网在列岗位</span></div><div><strong id="metric-active">—</strong><span>有岗位的企业</span></div><div><strong id="metric-connected">—</strong><span>自动数据源 / 企业目录</span></div></div>
+      <div class="sync-status"><strong id="sync-heading">正在读取同步状态</strong><span id="sync-time">首次运行将自动获取公开岗位</span></div>
+      <div class="sync-summary"><div><h3>全量后台同步 · 每两天</h3><p id="schedule-description">服务运行期间每 48 小时更新，失败不删除旧岗位。</p></div><button class="button button-dark" id="sync-button"><svg class="icon"><use href="#i-refresh"/></svg>现在同步</button></div><div id="sync-report"></div><p class="panel-footnote">在列不保证剩余名额。已接入字节、腾讯、网易公开校招 / 学生实习及 3 家海外企业，覆盖范围与分页完整性见各来源记录。只读取公开岗位，遇到限制停止；官网不再出现的岗位标为待核实，不直接推断已截止。</p>
+    </section>
+    <section id="manual-panel" class="maintenance-panel" hidden>
+      <p class="panel-footnote">请先核对官方原文。同一企业、同一来源岗位 ID 再次提交会更新原记录；可用于修正状态。</p>
+      <form id="manual-form" class="manual-form">
+        <label>企业<select name="companyId" id="manual-company" required></select></label><label>来源岗位 ID<input name="sourceJobId" required maxlength="100" pattern="[\w.\-]+" placeholder="官网 ID，或手工维护的唯一 ID"></label>
+        <label class="form-full">岗位名称<input name="title" required minlength="2" maxlength="250" placeholder="复制官方岗位名称"></label>
+        <label>岗位方向<select name="category"><option value="research">算法与研究</option><option value="application">AI 应用开发</option><option value="infrastructure">AI 基础设施</option></select></label><label>招聘类型<select name="type"><option value="graduate">应届校招</option><option value="internship">学生实习</option></select></label>
+        <label>工作地点<input name="locations" required placeholder="多个地点用 / 分隔"></label><label>招聘状态<select name="status"><option value="unverified">待核实</option><option value="open">已人工核对，官网在列</option><option value="closed">已截止</option></select></label>
+        <label class="form-full">官方投递链接<input type="url" name="applyUrl" required placeholder="https://…"></label><label class="form-full">原文来源链接<input type="url" name="sourceUrl" placeholder="留空则使用投递链接"></label>
+        <label>最低学历<select name="degree"><option value="">未说明</option><option>专科</option><option>本科</option><option>硕士</option><option>博士</option></select></label><label>毕业年份<input name="gradYears" placeholder="未说明留空；多个年份用 / 分隔"></label>
+        <label class="form-full">学历要求原文<input name="degreeEvidence" placeholder="填写学历时必填；不要把优先条件当成硬性条件"></label><label class="form-full">毕业资格原文<input name="graduationEvidence" placeholder="填写毕业年份时必填；不要把入职年份当毕业年份"></label>
+        <label>截止日期<input type="date" name="deadline"></label><label>技能标签<input name="tags" placeholder="Python / Agent；未说明留空"></label>
+        <label class="form-full">完整岗位原文<textarea name="description" rows="7" required minlength="20" placeholder="复制官方岗位职责、任职要求与加分项，不需要改写"></textarea></label>
+        <div class="form-full form-actions"><span>来源与资格需要人工确认，系统不验证官方归属。</span><button type="submit" class="button button-dark" id="manual-submit">保存岗位 <svg class="icon"><use href="#i-check"/></svg></button></div>
+      </form>
+    </section>
+    <section id="bulk-panel" class="maintenance-panel" hidden><p class="panel-footnote">每次最多 100 条，全部校验通过后才写入。使用目录中的企业 ID，导入不会自动访问你填写的链接。</p><button class="button button-outline" id="bulk-template">填入字段模板</button><label class="bulk-label">岗位 JSON 数组<textarea id="bulk-json" rows="15" spellcheck="false" placeholder="[{ companyId, sourceJobId, title, … }]"></textarea></label><button class="button button-dark" id="bulk-import">校验并导入 <svg class="icon"><use href="#i-arrow"/></svg></button></section>
+    <p class="maintenance-feedback" id="maintenance-feedback" role="status"></p>
+  </dialog>
+  <dialog id="guide-dialog" class="guide-dialog">
+    <div class="dialog-header"><div><div class="section-eyebrow">A NOTE ON TRUST</div><h2>数据透明，才有用。</h2></div><button class="icon-button" data-close="guide-dialog" aria-label="关闭使用说明"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="guide-content"><h3>这个 MVP 做了什么？</h3><p>30 家企业目录、腾讯与网易官方 API、字节官网正常浏览器 API，以及 3 个 Greenhouse 公开 API、AI 校招与实习岗位筛选、原文详情、官网直达、浏览器本地收藏、CSV 导出，以及密钥保护的人工补录。</p><h3>怎样理解岗位状态？</h3><p><strong>官网在列：</strong>最近 7 天公开 API 返回该岗位，或维护者确认在列。它不保证剩余名额。<br><strong>待核实：</strong>官网列表未再出现、超过 7 天未核验，或维护者尚未确认。<br><strong>已截止：</strong>明确截止日期已过，或维护者确认关闭。日期按北京时间的当日结束计算。</p><h3>资格与 AI 分类怎么来的？</h3><p>自动收录要求岗位名称有明确 AI 方向，校招/实习身份来自官网项目字段或明确标题。当前遍历官网公开校招 / 学生实习全部分页，不再限制前50条或大模型 / Agent关键词。只有完整快照才将缺失岗位标为待核实；接口失败保留旧数据，完整性见数据维护。标题识别仍可能漏掉没有明确AI名称的岗位。字节通过正常 Chrome 访问官网读取 API，不生成签名或绕过验证。学历和毕业年份保留提取证据；没有证据不推测。入职年份不等于毕业年份。自动记录标为“规则识别”，并非人工核验。</p><h3>薪资从哪里来？</h3><p>只展示官方岗位原文明确披露的薪资区间和计薪周期，并保留证据与来源。当前已采集的字节、腾讯、网易岗位未发现明确薪资区间，因此标注“官方未披露”，不使用论坛传言或估算。日薪、月薪、年薪和币种保持原样，不换算总包；官方后续披露或人工补录到原文后会自动识别。</p><h3>为什么国内企业暂未全部自动接入？</h3><p>部分公开页面存在签名或验证限制；本站不绕过。目录入口仍有待复核项，会明确标注。维护者可核对官方原文后补录，企业是否正在招聘应以官网为准。</p><h3>如何启动与维护？</h3><p>在 <code>aiPos</code> 目录执行 <code>npm start</code>，打开终端显示的地址。使用启动时显示的 <code>ADMIN_TOKEN</code> 进入“数据维护”。可通过环境变量设置固定密钥、<code>PORT</code> 和 <code>AUTO_SYNC=false</code>。服务默认绑定本机；不要公开维护密钥。</p><h3>数据在哪里？</h3><p>岗位与同步日志保存在 <code>data/store.json</code>，重启不丢失。收藏只保存在当前浏览器。定时更新仅在服务运行时执行，不是云端定时任务。共享部署前应加 HTTPS、备份和运行进程管理。</p><p class="guide-bottom">没有模拟岗位，没有保证薪资，没有自动投递。我们只帮你把信息看清楚。</p></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

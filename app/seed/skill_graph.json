@@ -1,0 +1,364 @@
+{
+  "version": "0.1.0",
+  "note": "MVP 固定能力图谱，后续人工沉淀后整体替换本文件即可（启动时按 id 增量 upsert）",
+  "frameworks": {
+    "tech": [
+      { "level": 1, "name": "知道", "can_do": "能说清是什么、解决什么问题、典型使用场景" },
+      { "level": 2, "name": "跑通", "can_do": "照着文档/教程能把它用起来，完成基础示例" },
+      { "level": 3, "name": "会调", "can_do": "能按实际需求修改配置/参数/代码，独立完成功能" },
+      { "level": 4, "name": "会诊断", "can_do": "出问题能定位根因并修复，理解底层原理" },
+      { "level": 5, "name": "会设计", "can_do": "能做方案选型与架构设计，讲清取舍" }
+    ],
+    "soft": [
+      { "level": 1, "name": "了解", "can_do": "知道这项素质在工作中意味着什么" },
+      { "level": 2, "name": "指导下完成", "can_do": "在他人指导或明确要求下能做到" },
+      { "level": 3, "name": "独立做到", "can_do": "能独立、稳定地做到，有具体事例" },
+      { "level": 4, "name": "带动他人", "can_do": "能帮助或影响他人一起做到" },
+      { "level": 5, "name": "沉淀方法", "can_do": "能总结方法并在团队中推广" }
+    ]
+  },
+  "skills": [
+    {
+      "id": "ds_algo", "name": "数据结构与算法", "domain": "计算机基础", "framework_type": "tech",
+      "aliases": ["算法", "数据结构", "LeetCode", "力扣", "ACM", "刷题"],
+      "levels": [
+        "知道数组、链表、栈、队列、哈希表、树等结构的特点",
+        "能写出排序、二分、BFS/DFS 等基础算法并通过简单题",
+        "能独立解决中等难度题，会分析时间/空间复杂度",
+        "能找出代码的性能瓶颈和边界错误并优化",
+        "能针对实际业务问题设计合适的数据结构与算法方案"
+      ]
+    },
+    {
+      "id": "network", "name": "计算机网络", "domain": "计算机基础", "framework_type": "tech",
+      "aliases": ["TCP/IP", "HTTP", "HTTPS", "网络协议"],
+      "levels": [
+        "知道 TCP/IP 分层、HTTP 请求响应等基本概念",
+        "能用抓包或浏览器工具查看请求，说清一次请求的完整过程",
+        "能按需求配置 HTTP 缓存、跨域、HTTPS 等",
+        "能排查超时、丢包、跨域失败等网络问题并定位原因",
+        "能为系统设计网络通信方案（协议选型、长连接、CDN 等）"
+      ]
+    },
+    {
+      "id": "os", "name": "操作系统", "domain": "计算机基础", "framework_type": "tech",
+      "aliases": ["OS", "进程线程", "并发"],
+      "levels": [
+        "知道进程、线程、内存、文件系统的基本概念",
+        "能写多线程/多进程小程序并跑通",
+        "能正确处理并发同步（锁、信号量），独立完成并发功能",
+        "能排查死锁、内存泄漏、CPU 飙高等问题",
+        "能基于操作系统原理做性能相关的系统设计"
+      ]
+    },
+    {
+      "id": "git", "name": "Git与协作", "domain": "计算机基础", "framework_type": "tech",
+      "aliases": ["Git", "GitHub", "GitLab", "版本控制"],
+      "levels": [
+        "知道版本控制的作用和 commit、branch 等概念",
+        "能完成 clone、commit、push、pull 的日常流程",
+        "能用分支协作、解决冲突、发起并处理 Code Review",
+        "能用 rebase、reflog、bisect 等排查并修复仓库问题",
+        "能为团队设计分支策略和协作规范"
+      ]
+    },
+    {
+      "id": "python", "name": "Python", "domain": "编程语言", "framework_type": "tech",
+      "aliases": ["py", "python3"],
+      "levels": [
+        "知道 Python 的基本语法和常见用途",
+        "能写脚本完成数据处理、调用库等基础任务",
+        "能独立开发中等规模程序，熟练使用常用标准库与第三方库",
+        "能排查性能与内存问题，理解 GIL、生成器、装饰器等机制",
+        "能设计 Python 项目的工程结构、依赖管理与规范"
+      ]
+    },
+    {
+      "id": "java", "name": "Java", "domain": "编程语言", "framework_type": "tech",
+      "aliases": ["JVM", "JDK", "Java SE"],
+      "levels": [
+        "知道面向对象、Java 基本语法和常用集合",
+        "能写出可运行的 Java 程序并完成基础练习",
+        "能熟练使用集合、并发包、IO 等独立完成功能模块",
+        "能分析 JVM 内存、GC、线程问题并调优",
+        "能设计 Java 项目的模块分层和通用组件"
+      ]
+    },
+    {
+      "id": "go", "name": "Go", "domain": "编程语言", "framework_type": "tech",
+      "aliases": ["Golang"],
+      "levels": [
+        "知道 Go 的语法特点与 goroutine、channel 概念",
+        "能写出可运行的 Go 程序与简单服务",
+        "能熟练使用 goroutine、channel、context 独立完成功能",
+        "能用 pprof 等工具排查 goroutine 泄漏、性能问题",
+        "能设计 Go 服务的工程结构与并发模型"
+      ]
+    },
+    {
+      "id": "js_ts", "name": "JavaScript/TypeScript", "domain": "编程语言", "framework_type": "tech",
+      "aliases": ["JS", "TS", "JavaScript", "TypeScript", "ES6"],
+      "levels": [
+        "知道 JS 基本语法、DOM、事件等概念",
+        "能写出交互页面的脚本，使用 ES6 常见语法",
+        "能熟练使用 Promise/async、模块化、TS 类型独立开发功能",
+        "能排查闭包、事件循环、内存泄漏等问题，理解原理",
+        "能设计前端项目的类型体系与代码架构"
+      ]
+    },
+    {
+      "id": "sql", "name": "数据库与SQL", "domain": "后端开发", "framework_type": "tech",
+      "aliases": ["MySQL", "PostgreSQL", "SQL", "数据库", "SQLite"],
+      "levels": [
+        "知道关系型数据库、表、索引等概念",
+        "能写增删改查 SQL，建表并在项目中连接使用",
+        "能写多表关联、聚合查询，合理设计表结构与索引",
+        "能用 explain 分析慢查询，排查锁与事务问题",
+        "能设计分库分表、读写分离等数据存储方案"
+      ]
+    },
+    {
+      "id": "redis", "name": "缓存与Redis", "domain": "后端开发", "framework_type": "tech",
+      "aliases": ["Redis", "缓存", "Memcached"],
+      "levels": [
+        "知道缓存的作用和 Redis 的常见数据结构",
+        "能在项目中接入 Redis 做简单缓存",
+        "能按场景选数据结构、设置过期策略，实现分布式锁等",
+        "能排查缓存穿透/击穿/雪崩、大 key 等问题",
+        "能设计多级缓存与缓存一致性方案"
+      ]
+    },
+    {
+      "id": "backend_framework", "name": "Web后端框架", "domain": "后端开发", "framework_type": "tech",
+      "aliases": ["Spring", "Spring Boot", "SpringBoot", "Gin", "Django", "Flask", "FastAPI", "Express", "Koa", "NestJS"],
+      "levels": [
+        "知道路由、中间件、MVC 等 Web 框架概念",
+        "能照着教程搭起后端服务并提供接口",
+        "能独立开发完整业务接口（鉴权、参数校验、异常处理）",
+        "能排查接口性能、并发等线上问题",
+        "能设计服务分层、接口规范与通用能力"
+      ]
+    },
+    {
+      "id": "distributed", "name": "分布式与微服务", "domain": "后端开发", "framework_type": "tech",
+      "aliases": ["微服务", "分布式", "消息队列", "Kafka", "RabbitMQ", "RPC", "gRPC"],
+      "levels": [
+        "知道微服务、RPC、消息队列等概念",
+        "能照着教程跑通 RPC 调用或消息队列收发",
+        "能用 MQ/RPC 完成服务间协作，处理重试与幂等",
+        "能排查调用超时、消息堆积、数据不一致等问题",
+        "能设计服务拆分、容错与一致性方案"
+      ]
+    },
+    {
+      "id": "linux_deploy", "name": "Linux与部署", "domain": "后端开发", "framework_type": "tech",
+      "aliases": ["Linux", "Docker", "Shell", "Nginx", "K8s", "Kubernetes", "部署"],
+      "levels": [
+        "知道 Linux 常用命令和容器化的概念",
+        "能把项目部署到服务器或用 Docker 跑起来",
+        "能编写 Dockerfile/脚本、配置 Nginx，独立完成上线",
+        "能通过日志、监控排查服务异常和资源问题",
+        "能设计 CI/CD 流程和部署架构"
+      ]
+    },
+    {
+      "id": "html_css", "name": "HTML/CSS", "domain": "前端开发", "framework_type": "tech",
+      "aliases": ["HTML", "CSS", "HTML5", "CSS3", "Sass", "Less", "Tailwind"],
+      "levels": [
+        "知道 HTML 标签、CSS 选择器和盒模型",
+        "能照着设计稿写出静态页面",
+        "能熟练使用 Flex/Grid 布局，完成响应式与多端适配",
+        "能排查样式冲突、渲染性能、兼容性问题",
+        "能设计组件样式体系与主题方案"
+      ]
+    },
+    {
+      "id": "react", "name": "React", "domain": "前端开发", "framework_type": "tech",
+      "aliases": ["React.js", "ReactJS", "Next.js", "Hooks"],
+      "levels": [
+        "知道组件、props、state 等概念",
+        "能照着教程用 React 写出可运行页面",
+        "能熟练使用 Hooks、路由、状态管理独立开发业务页面",
+        "能排查重复渲染、状态错乱等问题并优化性能",
+        "能设计组件库或大型应用的状态与架构"
+      ]
+    },
+    {
+      "id": "vue", "name": "Vue", "domain": "前端开发", "framework_type": "tech",
+      "aliases": ["Vue.js", "Vue2", "Vue3", "Nuxt"],
+      "levels": [
+        "知道组件、响应式数据、指令等概念",
+        "能照着教程用 Vue 写出可运行页面",
+        "能熟练使用组合式 API、路由、Pinia/Vuex 独立开发业务页面",
+        "能排查响应式失效、渲染性能等问题并优化",
+        "能设计组件库或大型应用的状态与架构"
+      ]
+    },
+    {
+      "id": "fe_engineering", "name": "前端工程化", "domain": "前端开发", "framework_type": "tech",
+      "aliases": ["Webpack", "Vite", "工程化", "ESLint", "构建工具"],
+      "levels": [
+        "知道打包、模块化、包管理的作用",
+        "能用脚手架创建项目并完成构建",
+        "能修改 Webpack/Vite 配置，接入 lint、环境变量等",
+        "能排查构建失败、产物体积过大等问题并优化",
+        "能设计团队的工程化方案（规范、CI、发布流程）"
+      ]
+    },
+    {
+      "id": "miniprogram", "name": "小程序开发", "domain": "前端开发", "framework_type": "tech",
+      "aliases": ["微信小程序", "小程序", "uni-app", "Taro"],
+      "levels": [
+        "知道小程序的页面结构和运行机制",
+        "能照着文档写出可运行的小程序页面",
+        "能独立开发多页面小程序，接入登录、支付等开放能力",
+        "能排查 setData 性能、包体积、兼容性问题",
+        "能设计分包、组件化和跨端方案"
+      ]
+    },
+    {
+      "id": "ml_basics", "name": "机器学习基础", "domain": "AI与算法", "framework_type": "tech",
+      "aliases": ["机器学习", "ML", "sklearn", "scikit-learn"],
+      "levels": [
+        "知道监督/无监督学习、过拟合、评估指标等概念",
+        "能用 sklearn 跑通一个分类或回归任务",
+        "能做特征工程、调参，选对评估指标",
+        "能分析效果差的原因（数据、特征、模型）并改进",
+        "能为业务问题设计完整的建模方案"
+      ]
+    },
+    {
+      "id": "pytorch", "name": "深度学习框架", "domain": "AI与算法", "framework_type": "tech",
+      "aliases": ["PyTorch", "TensorFlow", "深度学习", "Torch"],
+      "levels": [
+        "知道神经网络、反向传播、张量等概念",
+        "能照着教程训练一个模型并跑出结果",
+        "能修改网络结构、数据管线与训练参数完成任务",
+        "能排查不收敛、显存不足、过拟合等训练问题",
+        "能设计模型结构与训练方案"
+      ]
+    },
+    {
+      "id": "llm_app", "name": "大模型应用开发", "domain": "AI与算法", "framework_type": "tech",
+      "aliases": ["LLM", "大模型", "Prompt", "RAG", "LangChain", "向量数据库", "提示词"],
+      "levels": [
+        "知道大模型、Prompt、RAG 等概念与适用场景",
+        "能调用大模型 API 做出一个简单应用",
+        "能设计 Prompt、搭建 RAG 流程，按需求调优效果",
+        "能分析幻觉、召回差、响应慢等问题并改进",
+        "能设计大模型应用的整体架构与评测体系"
+      ]
+    },
+    {
+      "id": "agent_dev", "name": "Agent开发", "domain": "AI与算法", "framework_type": "tech",
+      "aliases": ["Agent", "智能体", "Function Calling", "工具调用", "LangGraph", "MCP"],
+      "levels": [
+        "知道 Agent、工具调用、多步规划等概念",
+        "能照着框架跑通一个调用工具的 Agent",
+        "能自定义工具、记忆与流程，完成特定任务",
+        "能排查 Agent 跑偏、死循环、工具调用失败等问题",
+        "能设计多 Agent 协作与工作流编排方案"
+      ]
+    },
+    {
+      "id": "communication", "name": "沟通表达", "domain": "通用素质", "framework_type": "soft",
+      "aliases": ["沟通", "表达", "汇报"],
+      "levels": [
+        "知道清晰表达、主动同步的重要性",
+        "在他人提醒下能同步进展、说清问题",
+        "能主动、有条理地同步信息，把复杂问题讲清楚",
+        "能协调不同意见，推动多方达成一致",
+        "能总结沟通方法并帮团队提升协作效率"
+      ]
+    },
+    {
+      "id": "teamwork", "name": "团队协作", "domain": "通用素质", "framework_type": "soft",
+      "aliases": ["协作", "团队合作"],
+      "levels": [
+        "知道分工协作的基本要求",
+        "能按分配完成自己负责的部分",
+        "能主动对齐目标、按时交付，并能补位他人",
+        "能组织小团队分工并推动项目完成",
+        "能建立团队协作机制并持续改进"
+      ]
+    },
+    {
+      "id": "learning", "name": "学习能力", "domain": "通用素质", "framework_type": "soft",
+      "aliases": ["自学", "学习力"],
+      "levels": [
+        "知道学习新技术的常见途径",
+        "在有教程指导时能学会新东西",
+        "能自主查资料、读文档，快速上手新技术并用起来",
+        "能举一反三，把学到的东西迁移到新问题上",
+        "能形成学习方法并分享给他人"
+      ]
+    },
+    {
+      "id": "problem_solving", "name": "问题拆解", "domain": "通用素质", "framework_type": "soft",
+      "aliases": ["解决问题", "逻辑思维", "分析能力"],
+      "levels": [
+        "知道把大问题拆成小问题的思路",
+        "在他人指导下能按步骤解决问题",
+        "能独立拆解问题、制定方案并推进解决",
+        "能在信息不全时抓住关键矛盾，做出合理判断",
+        "能沉淀解决同类问题的方法论"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "backend", "name": "后端开发", "description": "服务端业务开发，偏 Java/Go 技术栈",
+      "requirements": [
+        { "skills": ["ds_algo"], "level": 3, "weight": 3 },
+        { "skills": ["java", "go", "python"], "label": "后端语言（Java/Go/Python 任一）", "level": 3, "weight": 3 },
+        { "skills": ["backend_framework"], "level": 3, "weight": 3 },
+        { "skills": ["sql"], "level": 3, "weight": 3 },
+        { "skills": ["redis"], "level": 2, "weight": 2 },
+        { "skills": ["network"], "level": 2, "weight": 2 },
+        { "skills": ["os"], "level": 2, "weight": 2 },
+        { "skills": ["linux_deploy"], "level": 2, "weight": 1 },
+        { "skills": ["distributed"], "level": 1, "weight": 1 },
+        { "skills": ["git"], "level": 2, "weight": 1 },
+        { "skills": ["learning"], "level": 3, "weight": 2 },
+        { "skills": ["problem_solving"], "level": 3, "weight": 2 },
+        { "skills": ["communication"], "level": 3, "weight": 1 },
+        { "skills": ["teamwork"], "level": 3, "weight": 1 }
+      ]
+    },
+    {
+      "id": "frontend", "name": "前端开发", "description": "Web/小程序前端开发",
+      "requirements": [
+        { "skills": ["js_ts"], "level": 3, "weight": 3 },
+        { "skills": ["html_css"], "level": 3, "weight": 3 },
+        { "skills": ["react", "vue"], "label": "前端框架（React/Vue 任一）", "level": 3, "weight": 3 },
+        { "skills": ["fe_engineering"], "level": 2, "weight": 2 },
+        { "skills": ["ds_algo"], "level": 2, "weight": 2 },
+        { "skills": ["network"], "level": 2, "weight": 2 },
+        { "skills": ["miniprogram"], "level": 1, "weight": 1 },
+        { "skills": ["git"], "level": 2, "weight": 1 },
+        { "skills": ["learning"], "level": 3, "weight": 2 },
+        { "skills": ["problem_solving"], "level": 3, "weight": 2 },
+        { "skills": ["communication"], "level": 3, "weight": 1 },
+        { "skills": ["teamwork"], "level": 3, "weight": 1 }
+      ]
+    },
+    {
+      "id": "ai_app", "name": "AI应用开发", "description": "大模型应用 / Agent 方向工程开发",
+      "requirements": [
+        { "skills": ["python"], "level": 3, "weight": 3 },
+        { "skills": ["llm_app"], "level": 3, "weight": 3 },
+        { "skills": ["agent_dev"], "level": 2, "weight": 2 },
+        { "skills": ["ml_basics"], "level": 2, "weight": 2 },
+        { "skills": ["ds_algo"], "level": 2, "weight": 2 },
+        { "skills": ["pytorch"], "level": 1, "weight": 1 },
+        { "skills": ["backend_framework"], "level": 2, "weight": 1 },
+        { "skills": ["sql"], "level": 2, "weight": 1 },
+        { "skills": ["git"], "level": 2, "weight": 1 },
+        { "skills": ["learning"], "level": 3, "weight": 2 },
+        { "skills": ["problem_solving"], "level": 3, "weight": 2 },
+        { "skills": ["communication"], "level": 3, "weight": 1 },
+        { "skills": ["teamwork"], "level": 3, "weight": 1 }
+      ]
+    }
+  ]
+}

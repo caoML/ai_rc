@@ -1,0 +1,75 @@
+/* 保留旧页面的设计变量：证据强度配色、提醒色等 antd 主题覆盖不到的部分 */
+:root {
+  --bg: #f5f6fa;
+  --text: #1f2433;
+  --sub: #6b7280;
+  --line: #e6e8ef;
+  --primary: #3b5bdb;
+  --primary-weak: #edf1ff;
+  --warn: #e8590c;
+  --warn-weak: #fff4e6;
+  --ok: #2b8a3e;
+  --danger: #c92a2a;
+  --ev0: #d0d6f5;
+  --ev1: #8fa3f0;
+  --ev2: #3b5bdb;
+  --ev3: #1b3593;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 60px;
+  padding: 0 32px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.app-logo {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.app-logo small {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sub);
+}
+.app-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+.app-stepper {
+  margin-bottom: 24px;
+}
+.app-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--sub);
+}
+
+@media (max-width: 620px) {
+  .app-header {
+    gap: 10px;
+    padding: 0 14px;
+  }
+  .app-logo {
+    font-size: 14px;
+  }
+  .app-logo small {
+    display: none;
+  }
+  .app-main {
+    padding: 20px 14px 50px;
+  }
+}

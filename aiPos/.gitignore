@@ -1,0 +1,6 @@
+data/store.json
+data/store.json.tmp
+*.log
+.env
+node_modules/
+.playwright-cli/

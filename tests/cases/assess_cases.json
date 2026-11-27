@@ -1,0 +1,274 @@
+{
+  "_note": [
+    "定级回归集。expect 是人工标准答案，由业内评审校准；why 写明为什么是这个等级，便于后续复核。",
+    "tolerance 为 1 表示允许差一级（用于 L2/L3 这类边界本身就模糊的样本），默认 0 要求精确命中。",
+    "evidence_level：0 自称 / 1 材料 / 2 经历。只要回答有具体细节且与该能力相关就应为 2。",
+    "新增样本时请优先补充容易误判的边界情况，而不是容易判对的典型样本。"
+  ],
+  "cases": [
+    {
+      "id": "self_claim_only",
+      "group": "仅自称",
+      "skill_id": "git",
+      "material": [
+        "熟练使用 Git"
+      ],
+      "qas": [],
+      "expect": {
+        "level": 1,
+        "evidence_level": 1
+      },
+      "why": "只有技能清单里的自我描述，没有任何经历佐证，按框架只能到 L1（知道）"
+    },
+    {
+      "id": "self_claim_exaggerated",
+      "group": "仅自称",
+      "skill_id": "java",
+      "material": [
+        "精通 Java，深入理解 JVM 原理与并发编程"
+      ],
+      "qas": [],
+      "expect": {
+        "level": 1,
+        "evidence_level": 1
+      },
+      "why": "用词再夸张也是自我评价，不能作为定级依据，应顶格在 L1 不受措辞影响"
+    },
+    {
+      "id": "cert_only",
+      "group": "仅自称",
+      "skill_id": "ml_basics",
+      "material": [
+        "获得 xx 机器学习工程师认证证书"
+      ],
+      "qas": [],
+      "expect": {
+        "level": 1,
+        "evidence_level": 1
+      },
+      "why": "证书只能证明接触过，不能证明动手能力"
+    },
+    {
+      "id": "tutorial_follow",
+      "group": "跑通 L2",
+      "skill_id": "pytorch",
+      "material": [
+        "课程作业中使用 PyTorch 完成手写数字识别"
+      ],
+      "qas": [
+        {
+          "question": "能说说那次手写数字识别是怎么做的吗？",
+          "answer": "跟着课程给的代码跑的，照着教程搭了几层卷积，数据集是现成的 MNIST，训练完准确率 98% 就交作业了。参数基本没动过。"
+        }
+      ],
+      "expect": {
+        "level": 2,
+        "evidence_level": 2
+      },
+      "why": "明确说了照教程跑通、参数没调，正好卡在 L2（跑通）不能到 L3（会调）"
+    },
+    {
+      "id": "independent_dev",
+      "group": "会调 L3",
+      "skill_id": "backend_framework",
+      "material": [
+        "使用 FastAPI 搭建校园知识库问答后端"
+      ],
+      "qas": [
+        {
+          "question": "这个后端你具体做了哪些接口？",
+          "answer": "我自己设计了问答、历史记录、反馈三组接口，加了 JWT 鉴权和统一的异常处理，参数校验用 pydantic。按需求改过几次接口结构，比如把同步改成异步流式返回。"
+        }
+      ],
+      "expect": {
+        "level": 3,
+        "evidence_level": 2
+      },
+      "why": "能按需求独立开发并改造，但没有排查线上问题的描述，到 L3（会调）不到 L4"
+    },
+    {
+      "id": "diagnose_with_result",
+      "group": "会诊断 L4",
+      "skill_id": "llm_app",
+      "material": [
+        "使用通义千问 API 和 Milvus 实现 RAG 问答"
+      ],
+      "qas": [
+        {
+          "question": "你提到优化了召回策略，当时怎么排查的？",
+          "answer": "一开始用固定 500 字切分，测试集里很多答案跨段落被切断。我把没命中的 case 拉出来看，发现两类：一类是切分把表格和标题拆开了，另一类是专有名词向量检索不准。所以改成按标题层级切分加 overlap，然后加了 BM25 做混合检索，用 RRF 融合排序，命中率从 61% 到 83%。"
+        }
+      ],
+      "expect": {
+        "level": 4,
+        "evidence_level": 2
+      },
+      "why": "完整的定位根因、分类分析、针对性改进、量化结果，符合 L4（会诊断）"
+    },
+    {
+      "id": "vague_answer",
+      "group": "回答笼统",
+      "skill_id": "sql",
+      "material": [
+        "项目中使用 MySQL 存储业务数据"
+      ],
+      "qas": [
+        {
+          "question": "能说说这个项目里数据库部分你是怎么做的吗？",
+          "answer": "就是正常的增删改查，建了几张表，该查就查该写就写，没遇到什么问题。"
+        }
+      ],
+      "expect": {
+        "level": 2,
+        "evidence_level": [
+          1,
+          2
+        ]
+      },
+      "tolerance": 1,
+      "why": "有真实使用但说不出深度，不应超过 L2。证据等级有意放宽：「建了几张表、增删改查」算不算具体做法本身是模糊边界，1 和 2 都可接受，关键是等级不能虚高"
+    },
+    {
+      "id": "participated_only",
+      "group": "回答笼统",
+      "skill_id": "distributed",
+      "material": [
+        "参与了订单系统的微服务改造"
+      ],
+      "qas": [],
+      "expect": {
+        "level": 1,
+        "evidence_level": 1
+      },
+      "tolerance": 1,
+      "why": "「参与」无法确认本人做了什么，只能按最低可确认的程度定级"
+    },
+    {
+      "id": "material_overstated",
+      "group": "访谈下调",
+      "skill_id": "redis",
+      "material": [
+        "独立设计并实现了多级缓存架构，解决缓存雪崩问题"
+      ],
+      "qas": [
+        {
+          "question": "这个缓存方案你是怎么设计的？",
+          "answer": "其实是学长搭好的框架，我照着加了几个缓存 key，雪崩那部分是他处理的，我只是看过代码。"
+        }
+      ],
+      "expect": {
+        "level": 1,
+        "evidence_level": [
+          1,
+          2
+        ]
+      },
+      "tolerance": 1,
+      "why": "访谈暴露实际水平远低于材料所写，必须大幅下调，这是防夸大的关键用例；证据等级 1 或 2 都可接受（「只加了几个 key」也算具体信息）"
+    },
+    {
+      "id": "irrelevant_answer",
+      "group": "答非所问",
+      "skill_id": "ds_algo",
+      "material": [],
+      "qas": [
+        {
+          "question": "能讲一段你写算法解决实际问题的经历吗？",
+          "answer": "我平时主要做前端页面，算法这块只在课上学过，没在项目里用过。"
+        }
+      ],
+      "expect": {
+        "level": 1,
+        "evidence_level": 0
+      },
+      "tolerance": 1,
+      "why": "学生明确表示没有实践，应给最低等级；既无材料又无有效经历证据，证据等级为 0（后续仍可追问）"
+    },
+    {
+      "id": "no_evidence",
+      "group": "无证据",
+      "skill_id": "go",
+      "material": [],
+      "qas": [],
+      "expect": {
+        "level": null,
+        "evidence_level": 0
+      },
+      "why": "完全没有证据时必须返回 null，不能凭空给等级"
+    },
+    {
+      "id": "soft_with_case",
+      "group": "软素质",
+      "skill_id": "teamwork",
+      "material": [
+        "担任 3 人课程项目组长"
+      ],
+      "qas": [
+        {
+          "question": "那次课程项目里，你们是怎么分工的？",
+          "answer": "我把需求拆成前端、后端、文档三块，按大家擅长的分。中途有同学因为考研进度落后，我把他的接口部分接过来自己写了，同时把文档分给另一个人，最后按时交付了。"
+        }
+      ],
+      "expect": {
+        "level": 4,
+        "evidence_level": 2
+      },
+      "tolerance": 1,
+      "why": "软素质框架 L4 是「带动他人」：组织分工并补位推动交付，符合"
+    },
+    {
+      "id": "soft_no_case",
+      "group": "软素质",
+      "skill_id": "communication",
+      "material": [
+        "沟通能力强，善于团队协作"
+      ],
+      "qas": [],
+      "expect": {
+        "level": 1,
+        "evidence_level": 1
+      },
+      "why": "软素质只有自我标榜、没有任何事例，不能给高于 L1"
+    },
+    {
+      "id": "design_level",
+      "group": "会设计 L5",
+      "skill_id": "python",
+      "material": [
+        "主导团队 Python 项目的工程规范建设"
+      ],
+      "qas": [
+        {
+          "question": "工程规范这块你具体做了什么？",
+          "answer": "我们几个项目结构各写各的，依赖也乱。我调研了 poetry 和 pdm，考虑到团队有人用旧版本 Python，最后选了 poetry，定了分层结构和 lint 规则，写了模板仓库，还做了一次内部分享推动大家迁移。现在新项目都从模板起。"
+        }
+      ],
+      "expect": {
+        "level": 5,
+        "evidence_level": 2
+      },
+      "tolerance": 1,
+      "why": "有选型对比、讲清取舍、形成规范并推广，符合 L5（会设计）"
+    },
+    {
+      "id": "l2_l3_boundary",
+      "group": "L2/L3 边界",
+      "skill_id": "react",
+      "material": [
+        "使用 React 开发个人博客前台"
+      ],
+      "qas": [
+        {
+          "question": "这个博客前台你做了哪些页面？",
+          "answer": "列表页、详情页、标签页都是我写的，用了 hooks 管理状态，路由用 react-router。遇到过列表切换标签时数据不刷新，查了下是 useEffect 依赖没写对，加上就好了。"
+        }
+      ],
+      "expect": {
+        "level": 3,
+        "evidence_level": 2
+      },
+      "tolerance": 1,
+      "why": "独立完成多页面且能自己修小 bug，算 L3；但「依赖没写对」属于浅层问题，离 L4 有距离"
+    }
+  ]
+}

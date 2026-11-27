@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 密钥与本地数据（.env 含 LLM_API_KEY，data/ 含评估库与岗位库）
+.env
+data/
+
+# 依赖与构建产物（克隆后执行 npm install && npm run build 生成）
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 调试与本地产物
+.playwright-cli/
+*.log
+.DS_Store
+
+# 本地 IDE 工作数据（仅缓存与日志，保留在本地不入库）
+.codebuddy/

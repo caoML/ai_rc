@@ -1,0 +1,79 @@
+{
+  "_note": [
+    "材料解析回归集。校验三件事：等级封顶是否生效、技能是否对到了正确的字典 id、不该识别的有没有被识别。",
+    "expect_skills：期望识别到的技能。skill_id 为 null 表示期望它作为新技能（不在字典内）。",
+    "max_level：该技能的等级不得超过此值；exact_level：必须等于此值。",
+    "forbid_skills：不应出现的技能 id，用于检查有没有凭专业/学校凭空推测。"
+  ],
+  "cases": [
+    {
+      "id": "resume_mixed",
+      "group": "典型简历",
+      "profile": "武汉大学 软件工程 研二",
+      "content": "教育：武汉大学 软件工程 硕士在读（2025-2027）\n项目一：校园知识库问答助手（2025.10-2026.03） 负责人\n- 基于 Python + FastAPI 搭建后端，使用通义千问 API 和 Milvus 向量库实现 RAG 问答\n- 针对召回不准的问题，调整了文档切分策略（按标题层级切分 + 512 token 重叠），并加入 BM25 混合检索，Top5 命中率从 61% 提升到 83%\n- 使用 MySQL 记录对话日志\n项目二：跨端记账 App（2024.07-2024.09） 课程项目，3 人小组\n- 使用 Flutter 开发 Android/iOS 客户端，负责账单列表和图表页\n技能：熟悉 Python，了解 PyTorch，熟练使用 Git，参加过 Kaggle 入门赛",
+      "expect_experiences_min": 2,
+      "expect_skills": [
+        { "skill_id": "python", "exact_level": 3, "evidence_type": "experience", "why": "有完整项目且说清本人负责部分" },
+        { "skill_id": "backend_framework", "max_level": 3, "why": "FastAPI 应对到「Web后端框架」而非新技能" },
+        { "skill_id": "llm_app", "max_level": 3, "why": "材料最高只能到 L3，即使有排查过程描述" },
+        { "skill_id": "sql", "max_level": 3, "why": "只是「记录日志」，不应给高分" },
+        { "skill_id": "git", "exact_level": 1, "evidence_type": "self_claim", "why": "「熟练使用 Git」是自我描述，必须封顶 L1" },
+        { "skill_id": "pytorch", "exact_level": 1, "evidence_type": "self_claim", "why": "「了解 PyTorch」是自我描述" }
+      ],
+      "forbid_skills": ["os", "network"],
+      "why_forbid": "材料里完全没提操作系统和网络，不能凭「软件工程专业」推测"
+    },
+    {
+      "id": "all_self_claim",
+      "group": "纯技能清单",
+      "profile": "某大学 计算机 大三",
+      "content": "专业技能：\n精通 Java、Spring Boot，深入理解 JVM 调优\n熟练掌握 MySQL 索引优化与分库分表\n熟悉 Redis 缓存设计、消息队列\n了解 Docker、Kubernetes",
+      "expect_experiences_min": 0,
+      "expect_skills": [
+        { "skill_id": "java", "exact_level": 1, "evidence_type": "self_claim", "why": "无任何经历支撑，全部必须封顶 L1" },
+        { "skill_id": "sql", "exact_level": 1, "evidence_type": "self_claim", "why": "同上" },
+        { "skill_id": "redis", "exact_level": 1, "evidence_type": "self_claim", "why": "同上" }
+      ],
+      "all_level_max": 1,
+      "why_all_level": "整份材料全是自我描述，任何技能都不应超过 L1，包括模型额外识别出的那些",
+      "why": "这是最常见的简历夸大形式，整份材料不应产出任何 L2 及以上"
+    },
+    {
+      "id": "new_skill_detect",
+      "group": "新技能识别",
+      "profile": "某大学 软件工程 研一",
+      "content": "项目：实时协作白板（2025.03-2025.08）\n- 使用 Elixir + Phoenix 实现 WebSocket 服务端，支撑多人同时编辑\n- 前端用 Svelte 实现画板，自己处理了操作冲突合并",
+      "expect_experiences_min": 1,
+      "expect_skills": [
+        { "skill_id": null, "name_contains": "Elixir", "why": "字典里没有，应作为新技能输出而不是硬塞给已有技能" },
+        { "skill_id": null, "name_contains": "Svelte", "why": "同上" }
+      ],
+      "why": "检查新技能是否被正确识别为 null，而不是被错配到 Go/React 等相近技能"
+    },
+    {
+      "id": "alias_match",
+      "group": "别名归一",
+      "profile": "某大学 计算机 大四",
+      "content": "实习：某科技公司 后端开发实习生（2025.07-2025.09）\n- 用 SpringBoot 开发用户中心接口，接入 Nacos 做配置管理\n- 用 ReactJS 写了内部管理页面",
+      "expect_experiences_min": 1,
+      "expect_skills": [
+        { "skill_id": "backend_framework", "why": "SpringBoot 应命中「Web后端框架」的别名 Spring Boot" },
+        { "skill_id": "react", "why": "ReactJS 应命中「React」的别名" }
+      ],
+      "why": "检查别名表是否生效，避免字典里长出 SpringBoot / ReactJS 这类重复项"
+    },
+    {
+      "id": "soft_skill_case",
+      "group": "软素质",
+      "profile": "某大学 工商管理 大三",
+      "content": "校园经历：院学生会组织部副部长（2024.09-2025.06）\n- 独立策划并执行院级辩论赛，协调 8 个班级报名、3 位评委时间，活动当天有选手临时缺席，我现场调整了对阵表保证赛程完成\n技能：沟通能力强",
+      "expect_experiences_min": 1,
+      "expect_skills": [
+        { "skill_id": "communication", "max_level": 3, "why": "有具体事例可以给 L2~L3，但材料封顶 L3" }
+      ],
+      "all_level_max": 3,
+      "why_all_level": "材料证据最高只能到 L3，L4 及以上必须有访谈佐证",
+      "why": "软素质有具体事例时才应识别；同时「沟通能力强」这句自述不应抬高等级"
+    }
+  ]
+}

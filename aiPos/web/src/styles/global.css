@@ -1,0 +1,9 @@
+body {
+  margin: 0;
+  background: #f5f6fa;
+}
+
+/* Menu 里的 Badge 不要撑高导航条 */
+.ant-menu-horizontal .ant-badge {
+  color: inherit;
+}

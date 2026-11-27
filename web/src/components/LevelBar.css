@@ -1,0 +1,32 @@
+.lv {
+  display: flex;
+  gap: 3px;
+}
+.seg {
+  position: relative;
+  width: 20px;
+  height: 10px;
+  border-radius: 3px;
+  background: #eef0f4;
+}
+.seg.need {
+  background: var(--warn-weak);
+  outline: 1px dashed var(--warn);
+  outline-offset: -1px;
+}
+.seg.on.ev0 {
+  background: repeating-linear-gradient(45deg, var(--ev0), var(--ev0) 3px, #eef1ff 3px, #eef1ff 6px);
+}
+.seg.on.ev1 { background: var(--ev1); }
+.seg.on.ev2 { background: var(--ev2); }
+.seg.on.ev3 { background: var(--ev3); }
+.seg.req::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-bottom-color: var(--warn);
+  border-top: 0;
+}

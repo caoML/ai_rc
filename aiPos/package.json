@@ -1,0 +1,26 @@
+{
+  "name": "aipos-campus-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 校招岗位聚合 MVP：公开 API 同步、企业目录和人工补录",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "web:install": "npm --prefix web install",
+    "web:build": "npm --prefix web run build",
+    "web:dev": "npm --prefix web run dev",
+    "sync": "node scripts/sync.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check lib/catalog.js && node --check lib/jobs.js && node --check lib/sources.js && node --check lib/store.js && node --check lib/domestic.js && node --check public/app.js && node --check scripts/sync.js && node --check scripts/lan.js && node --check public/matching-engine.js && node --check public/matching.js && node --check lib/llm.js && node --check lib/model-matching.js"
+  },
+  "devDependencies": {
+    "@playwright/cli": "0.1.25"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
